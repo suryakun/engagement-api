@@ -1,0 +1,58 @@
+// /src/db/schema.prisma
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model EmployeeDim {
+  employeeVersionId BigInt @id @default(autoincrement())
+  employeeId        String
+  validFrom         DateTime
+  validTo           DateTime?
+  ageYears          Int?
+  tenureDays        Int?
+  grade             String?
+  role              String?
+  performanceRating String?
+
+  @@index([employeeId, validFrom, validTo])
+}
+
+model OrgUnitDim {
+  orgUnitVersionId BigInt @id @default(autoincrement())
+  orgUnitId        String
+  name             String
+  parentOrgUnitVersionId BigInt?
+  validFrom        DateTime
+  validTo          DateTime?
+
+  @@index([orgUnitId, validFrom, validTo])
+}
+
+model OrgLineage {
+  fromOrgUnitVersionId BigInt
+  toOrgUnitVersionId   BigInt
+  reason               String  // rename|reparent|split|merge
+  weight               Float?  // for split proportionality
+  @@id([fromOrgUnitVersionId, toOrgUnitVersionId])
+}
+
+model ResponseFact {
+  responseId        String @id
+  surveyId          String
+  respondentEmployeeId String
+  responseTime      DateTime
+  employeeVersionId BigInt
+  orgUnitVersionId  BigInt
+  answersJson       Json
+  snapshotJson      Json?
+
+  @@index([surveyId, responseTime])
+  @@index([orgUnitVersionId])
+  @@index([employeeVersionId])
+}
