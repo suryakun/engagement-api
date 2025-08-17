@@ -1,7 +1,11 @@
 import { PrismaClient } from "@prisma/client";
 
 export class ResponseRepository {
-  constructor(private prisma: PrismaClient) {}
+  private prisma: PrismaClient;
+
+  constructor({ prisma }: { prisma: PrismaClient }) {
+    this.prisma = prisma;
+  }
 
   createResponseFact(data: any) {
     return this.prisma.responseFact.create({ data });

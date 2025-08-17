@@ -1,7 +1,11 @@
 import { PrismaClient } from "@prisma/client";
 
 export class EmployeeRepository {
-  constructor(private prisma: PrismaClient) {}
+  private prisma: PrismaClient;
+
+  constructor({ prisma }: { prisma: PrismaClient }) {
+    this.prisma = prisma;
+  }
 
   findEmployeeVersionAsOf(employeeId: string, at: Date) {
     return this.prisma.employeeDim.findFirst({

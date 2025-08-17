@@ -1,0 +1,30 @@
+meta {
+  name: Invalid Employee Test
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/responses
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "responseId": "resp-invalid",
+    "surveyId": "survey-2025-q1",
+    "employeeId": "INVALID",
+    "orgUnitId": "O-SALES",
+    "responseTime": "2025-03-15T10:00:00Z",
+    "answers": {
+      "q1": 5
+    }
+  }
+}
+
+tests {
+  test("Handles invalid employee gracefully", function() {
+    expect(res.getStatus()).to.be.oneOf([400, 404, 500]);
+  });
+}

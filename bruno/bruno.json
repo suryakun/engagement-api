@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "name": "Dashboard MVP API",
+  "type": "collection",
+  "environments": {
+    "local": {
+      "baseUrl": "http://localhost:3000"
+    }
+  }
+}

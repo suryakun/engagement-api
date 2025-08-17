@@ -1,0 +1,34 @@
+meta {
+  name: Create Response After Org Rename
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/responses
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "responseId": "resp-002",
+    "surveyId": "survey-2025-q3",
+    "employeeId": "E002",
+    "orgUnitId": "O-GROWTH",
+    "responseTime": "2025-07-15T14:30:00Z",
+    "answers": {
+      "q1": 4,
+      "q2": 2,
+      "q3": 5,
+      "engagement_score": 3.7
+    }
+  }
+}
+
+tests {
+  test("Response created after org rename", function() {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody()).to.have.property('responseId', 'resp-002');
+  });
+}

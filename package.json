@@ -9,15 +9,13 @@
     "start": "node dist/server.js",
     "lint": "eslint .",
     "format": "prettier -w .",
-    "db:gen": "prisma generate",
-    "db:migrate": "prisma migrate dev",
+    "db:gen": "prisma generate --schema=src/db/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema=src/db/schema.prisma",
     "db:seed": "tsx src/db/seed.ts",
     "test": "vitest"
   },
   "dependencies": {
     "@prisma/client": "latest",
-    "awilix": "latest",
-    "awilix-express": "latest",
     "dotenv": "latest",
     "express": "latest",
     "ts-go": "^1.0.4",

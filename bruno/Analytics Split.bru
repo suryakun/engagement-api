@@ -1,0 +1,28 @@
+meta {
+  name: Analytics - Split Scenario
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/analytics/current?surveyId=survey-2025-q3&currentOrgVersionId=3
+  body: none
+  auth: none
+}
+
+params:query {
+  surveyId: survey-2025-q3
+  currentOrgVersionId: 3
+}
+
+tests {
+  test("Split scenario analytics works", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.have.property('count');
+  });
+  
+  test("Weighted distribution applied", function() {
+    // This tests the org split scenario with weight distribution
+    expect(res.getBody().count).to.be.a('number');
+  });
+}

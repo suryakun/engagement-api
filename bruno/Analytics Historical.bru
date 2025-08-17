@@ -1,0 +1,28 @@
+meta {
+  name: Analytics - Historical Mode
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/analytics/historical?surveyId=survey-2025-q1&orgVersionId=1
+  body: none
+  auth: none
+}
+
+params:query {
+  surveyId: survey-2025-q1
+  orgVersionId: 1
+}
+
+tests {
+  test("Historical analytics works", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.have.property('count');
+    expect(res.getBody().count).to.be.a('number');
+  });
+  
+  test("Returns count for historical org version", function() {
+    expect(res.getBody().count).to.be.greaterThanOrEqual(0);
+  });
+}

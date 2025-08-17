@@ -1,7 +1,11 @@
 import { PrismaClient } from "@prisma/client";
 
 export class OrgRepository {
-  constructor(private prisma: PrismaClient) {}
+  private prisma: PrismaClient;
+
+  constructor({ prisma }: { prisma: PrismaClient }) {
+    this.prisma = prisma;
+  }
 
   findOrgVersionAsOf(orgUnitId: string, at: Date) {
     return this.prisma.orgUnitDim.findFirst({

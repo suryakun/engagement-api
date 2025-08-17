@@ -3,6 +3,15 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
+  // Clean up existing data
+  console.log("🧹 Cleaning up existing data...");
+  await prisma.responseFact.deleteMany();
+  await prisma.orgLineage.deleteMany();
+  await prisma.orgUnitDim.deleteMany();
+  await prisma.employeeDim.deleteMany();
+  
+  console.log("🌱 Seeding database...");
+
   // Seed employees
   await prisma.employeeDim.createMany({
     data: [
@@ -139,6 +148,13 @@ async function main() {
       },
     ],
   });
+
+  console.log("✅ Database seeded successfully!");
+  console.log("📊 Created:");
+  console.log("  - 3 employee versions (E001 x2, E002 x1)");
+  console.log("  - 4 org unit versions (Sales→Growth, PerfMkt, DirectSales)");
+  console.log("  - 3 lineage relationships (rename + split)");
+  console.log("  - 2 survey responses with snapshots");
 }
 
 main()

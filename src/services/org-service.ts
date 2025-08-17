@@ -1,9 +1,10 @@
-import { OrgRepository } from "../repositories/org.repo";
+import { OrgRepository } from '../repositories/org-repository.js';
 
 export class OrgService {
-  private orgRepo: OrgRepository;
-  constructor({ orgRepo }: { orgRepo: OrgRepository }) {
-    this.orgRepo = orgRepo;
+  private orgRepository: OrgRepository;
+  
+  constructor({ orgRepository }: { orgRepository: OrgRepository }) {
+    this.orgRepository = orgRepository;
   }
 
   async liftToCurrent(startVersionId: bigint) {
@@ -14,7 +15,7 @@ export class OrgService {
 
     while (stack.length) {
       const { id, weight } = stack.pop()!;
-      const outs = await this.orgRepo.getLineageFrom(id);
+      const outs = await this.orgRepository.getLineageFrom(id);
       if (!outs.length) {
         results.set(id, (results.get(id) ?? 0) + weight);
         continue;

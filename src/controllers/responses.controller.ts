@@ -1,15 +1,33 @@
-import { BaseController } from './base.controller';
 import { Request, Response } from 'express';
 
-export class ResponsesController extends BaseController<{ services: any }> {
-  constructor(deps: { services: any }) {
-    super(deps);
+interface Dependencies {
+  responsesService: any;
+}
+
+console.log('Loading responses controller...');
+
+export default class ResponsesController {
+  constructor(private deps: Dependencies) {
+    console.log('Creating responses controller with deps:', Object.keys(deps));
+    console.log('Dependencies available:', deps);
   }
 
-  async create(req: Request, res: Response) {
-    // TODO: validate body with zod
-    const dto = req.body;
-    const created = await this.deps.services.responses.createResponse(dto);
-    res.status(201).json(created);
+  async post(req: Request, res: Response) {
+    console.log('POST /responses called');
+    try {
+      const dto = req.body;
+      const created = await this.deps.responsesService.createResponse(dto);
+    
+      // Handle BigInt serialization
+      const response = JSON.parse(JSON.stringify(created, (key, value) =>
+        typeof value === 'bigint' ? value.toString() : value
+      ));
+      
+      res.status(201).json(response);
+    } catch (error) {
+      console.error('Error creating response:', error);
+      const message = error instanceof Error ? error.message : 'Unknown error';
+      res.status(500).json({ error: 'Internal server error', details: message });
+    }
   }
 }

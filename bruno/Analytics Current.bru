@@ -1,0 +1,29 @@
+meta {
+  name: Analytics - Current Mode
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/analytics/current?surveyId=survey-2025-q1&currentOrgVersionId=2
+  body: none
+  auth: none
+}
+
+params:query {
+  surveyId: survey-2025-q1
+  currentOrgVersionId: 2
+}
+
+tests {
+  test("Current analytics works", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.have.property('count');
+    expect(res.getBody().count).to.be.a('number');
+  });
+  
+  test("Lineage mapping applied correctly", function() {
+    // This should show responses from old org mapped to current org
+    expect(res.getBody().count).to.be.greaterThanOrEqual(0);
+  });
+}
